@@ -1124,9 +1124,9 @@ function balances(){A.hold=S.hold.reduce((s,h)=>s+(+h.v||0),0);A.cash=+S.set.sCa
 const tip=$('tip');const charts={};
 function showTip(e,html){tip.innerHTML=html;tip.hidden=false;tip.style.position='fixed';tip.style.maxWidth=Math.min(320,innerWidth-16)+'px';const w=tip.offsetWidth,h=tip.offsetHeight,touch=e.pointerType=='touch';let x=e.clientX-w/2;if(!touch)x=e.clientX+14+w>innerWidth?e.clientX-w-14:e.clientX+14;x=Math.max(8,Math.min(innerWidth-w-8,x));let y=e.clientY-h-(touch?36:12);if(y<8)y=Math.min(innerHeight-h-8,e.clientY+(touch?36:16));tip.style.left=x+'px';tip.style.top=y+'px'}
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.hit,#tip'))tip.hidden=true});
-function axis(mn,mx){const span=mx-mn||1;const step=[10,20,50,100,200,250,500,1000,2000,2500,5000,10000,20000,25000,50000,1e5,2e5,2.5e5,5e5,1e6,2e6,5e6,1e7].find(s=>span/s<=5)||1e8;return{top:Math.ceil(mx/step)*step,bot:Math.floor(mn/step)*step,step}}
+function axis(mn,mx){const span=mx-mn||1;const step=[10,20,50,100,200,250,500,1000,2000,2500,5000,10000,20000,25000,50000,1e5,2e5,2.5e5,5e5,1e6,2e6,5e6,1e7].find(s=>span/s<=5)||1e8;let top=Math.ceil(mx/step)*step,bot=Math.floor(mn/step)*step;if(top<=bot)top=bot+step;return{top,bot,step}}
 const kf=v=>Math.abs(v)>=1e6?nf(v/1e6,1).replace(/[.,]0$/,'')+'M':Math.abs(v)>=1000?nf(v/1000,Math.abs(v)>=1e4?0:1).replace(/[.,]0$/,'')+'k':String(Math.round(v));
-function draw(id,fn){charts[id]=fn;const s=$(id);if(!s._ro){s._ro=new ResizeObserver(()=>charts[id]&&charts[id]());s._ro.observe(s)}fn()}
+function draw(id,fn){const s=$(id);if(!s){if(window.__dlDbg)console.warn('missing chart',id);delete charts[id];return}charts[id]=fn;if(!s._ro){s._ro=new ResizeObserver(()=>charts[id]&&charts[id]());s._ro.observe(s)}fn()}
 const sw=c=>`<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${c};margin-right:5px"></i>`;
 function bars(id,labels,ser,opts={}){draw(id,()=>{const s=$(id),W=s.clientWidth,H=s.clientHeight;if(!W)return;const narrow=W<520,P={l:narrow?40:54,r:6,t:10,b:26},iw=W-P.l-P.r,ih=H-P.t-P.b;
  const all=ser.flatMap(x=>x.v);const ax=axis(Math.min(0,...all),Math.max(0,...all));const y=v=>P.t+ih*(ax.top-v)/(ax.top-ax.bot);const bw=iw/labels.length,gap=Math.max(1,Math.min(10,bw*.14)),w=Math.max(1.5,(bw-gap*(ser.length+1))/ser.length);let o='';
