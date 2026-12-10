@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
-<script>try{var u=JSON.parse(localStorage.getItem("dl_ui")||"{}"),d=document.documentElement;d.dataset.skin=u.skin||"minimal";if(u.mode&&u.mode!="auto")d.dataset.theme=u.mode;d.dataset.nav=u.nav||"tabs";d.dataset.density=u.density||"normal"}catch(e){}</script>
+<script>try{var u=JSON.parse(localStorage.getItem("dl_ui")||"{}"),d=document.documentElement;d.dataset.skin=u.skin||"minimal";if(u.mode&&u.mode!="auto")d.dataset.theme=u.mode;d.dataset.nav=u.nav||"menu";d.dataset.navpc=u.navPc||"menu";d.dataset.density=u.density||"normal"}catch(e){}</script>
 <title>Desire Less – Kuluta vähemmän</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -143,6 +143,17 @@ body{padding-bottom:90px}.setWrap{max-width:720px}.setWrap>h2{margin-bottom:14px
 #gDlg{max-height:92vh}
 #gDlg .txAll{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--ink)}#gDlg .txAll input{flex:none;width:22px;height:22px;min-height:0;margin:1px 0 0}
 .txSec summary{justify-content:space-between;list-style:none}.txSec summary::-webkit-details-marker{display:none}.txSec summary::after{content:'▾';color:var(--mut);transition:transform .2s}.txSec[open] summary::after{transform:rotate(180deg)}
+#navBack{display:none}body.navOpen #navBack{display:block;position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:29}
+@media(min-width:1000px){:root[data-navpc=menu] body{padding-left:0}:root[data-navpc=menu] nav{display:none}
+:root[data-navpc=menu] #topbar{display:flex;position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid var(--line);align-items:center;gap:10px;padding:10px 24px}
+:root[data-navpc=menu] #topbar #tbMenu{min-width:44px;min-height:44px;font-size:22px}:root[data-navpc=menu] #topbar #tbTitle{flex:1;font-size:18px}
+:root[data-navpc=menu] nav.open{display:flex;width:300px;z-index:30;box-shadow:8px 0 40px rgb(0 0 0/.25);background:var(--bg);animation:dlSlide .18s ease-out}
+:root[data-navpc=menu] nav.open #navClose{display:block;align-self:flex-end}
+@keyframes dlSlide{from{transform:translateX(-30px);opacity:.4}to{transform:none;opacity:1}}}
+#wDlg{border:none;border-radius:22px;padding:0;width:min(560px,94vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.35)}#wDlg::backdrop{background:rgb(0 0 0/.5)}
+.wIn{padding:22px 20px}.wIn h3{margin:18px 0 6px;font-size:16px}.wIn .seg{margin:0}.wLogo{display:flex;gap:14px;align-items:center}.wLogo h2{margin:0 0 4px;font-size:24px}.wLogo p{margin:0}
+.wPriv{display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--s3) 14%,var(--soft));border-radius:14px;padding:12px 14px;margin-top:18px;line-height:1.4}.wPriv>span:first-child{font-size:22px}
+.wInst{background:var(--soft);border-radius:14px;padding:14px;margin-top:12px}.instBtn{min-height:50px;font-size:17px;width:100%}
 </style><script type="text/dl-defer">new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 
 <style>
@@ -153,7 +164,7 @@ nav .grp{display:none}
 .brand{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--ink);padding:10px 12px 10px 0;flex:none;display:flex;align-items:center}
 section.tab{display:none}section.tab.on{display:block}
 </style>
-<div id="topbar"><button id="tbMenu" aria-label="Menu">☰</button><b id="tbTitle">Desire Less</b><a id="tbUi" href="#settings" aria-label="Settings" class="gearBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
+<div id="navBack" aria-hidden="true"></div><div id="topbar"><button id="tbMenu" aria-label="Menu">☰</button><b id="tbTitle">Desire Less</b><a id="tbUi" href="#settings" aria-label="Settings" class="gearBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
 <nav id="nav"><button id="navClose" aria-label="Close">✕</button><span class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:8px"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/><circle cx="12" cy="12" r="2.4" fill="var(--s3)"/></svg>Desire Less<small class="brandSub">Spend less</small></span>
 <span class="grp">Money</span><a href="#overview">Overview</a><a href="#cashflow">Cash flow</a><a href="#spending">Spending</a><a href="#savings">Savings</a><a href="#budget">Budget</a><a href="#loan">Loan</a><a href="#goals">Goals</a><a href="#transactions">Transactions</a>
 <span class="grp">Investing</span><a href="#invest">Investments</a><a href="#calendar">Dividends</a><a href="#gains">Gains &amp; tax</a><a href="#forecast">Forecast</a>
@@ -1013,6 +1024,23 @@ const FI={
 'Bank account':'Tiliote',
 'Card statement':'Korttiote',
 'Bank CSV':'Pankin CSV',
+'Language and menu':'Kieli ja valikko',
+'Menu on a computer':'Valikko tietokoneella',
+'Sidebar':'Sivupalkki',
+'Used when the window is wide.':'Käytössä, kun ikkuna on leveä.',
+'Install as an app':'Asenna sovellukseksi',
+'Installed. You will find Desire Less among your apps.':'Asennettu. Löydät Desire Lessin sovellustesi joukosta.',
+'iPhone and iPad: open this page in Safari, tap the Share button and choose Add to Home Screen.':'iPhone ja iPad: avaa sivu Safarissa, napauta Jaa-painiketta ja valitse Lisää Koti-valikkoon.',
+'Android: open the browser menu ⋮ and choose Install app or Add to Home screen.':'Android: avaa selaimen valikko ⋮ ja valitse Asenna sovellus tai Lisää aloitusnäyttöön.',
+'Firefox on a computer cannot install apps. Open this page in Chrome or Edge and use the install icon in the address bar.':'Tietokoneen Firefox ei osaa asentaa sovelluksia. Avaa sivu Chromessa tai Edgessä ja käytä osoiterivin asennuskuvaketta.',
+'Computer: in Chrome or Edge, click the install icon at the right end of the address bar, or open the menu ⋮ and choose Install Desire Less.':'Tietokone: Chromessa tai Edgessä napsauta osoiterivin oikeassa reunassa olevaa asennuskuvaketta tai avaa valikko ⋮ ja valitse Asenna Desire Less.',
+'Desire Less is installed and running as an app.':'Desire Less on asennettu ja toimii sovelluksena.',
+'This preview cannot be installed. The version published on GitHub Pages can be installed on Android, iPhone and a computer, and works without an internet connection.':'Tätä esikatselua ei voi asentaa. GitHub Pagesiin julkaistun version voi asentaa Androidiin, iPhoneen ja tietokoneelle, ja se toimii ilman nettiä.',
+'Install Desire Less':'Asenna Desire Less',
+'It gets its own icon and window, opens quickly and works offline. Your data stays on this device.':'Se saa oman kuvakkeen ja ikkunan, aukeaa nopeasti ja toimii ilman nettiä. Tietosi pysyvät tällä laitteella.',
+'Welcome to Desire Less':'Tervetuloa Desire Lessiin',
+'Choose a few things to start. You can change them later in Settings.':'Valitse aluksi muutama asia. Voit muuttaa niitä myöhemmin Asetuksista.',
+'Start':'Aloita',
 'All':'Kaikki','{} transactions, net {}':'{0} tapahtumaa, netto {1}','. Showing the newest 300.':'. Näytetään 300 uusinta.','Category for {}':'Luokka: {0}','None yet.':'Ei vielä yhtään.','Display error: {}':'Näyttövirhe: {0}'
 };
 function project(o){/* o:{start,monthly,ret,growth,years} -> yearly [{y,bal,contrib}] */const r=Math.pow(1+o.ret/100,1/12)-1;let b=o.start,c=o.start,m=o.monthly;const out=[{y:0,bal:b,contrib:c}];for(let y=1;y<=o.years;y++){for(let i=0;i<12;i++){b=b*(1+r)+m;c+=m}out.push({y,bal:b,contrib:c});m*=1+o.growth/100}return out}
@@ -1028,7 +1056,7 @@ window.DLX={get S(){return S}};
 const save=k=>LS.set(k,S[k]);
 {const MIG={'Taxi: Uber & Bolt':'Business income','Taxi: card payments':'Card payment settlements','Food & fuel (S-Pankki)':'Groceries'};let ch=0;for(const k in S.ov)if(MIG[S.ov[k]]){S.ov[k]=MIG[S.ov[k]];ch=1}for(const k in MIG)if(S.bud[k]!=null){S.bud[MIG[k]]=(S.bud[MIG[k]]||0)+S.bud[k];delete S.bud[k];ch=1}if(ch){save('ov');save('bud')}}
 /* ---------- language ---------- */
-const lang=()=>S.set.lang||((navigator.language||'').toLowerCase().startsWith('fi')?'fi':'en');
+const lang=()=>S.set.lang||'fi';
 const loc=()=>lang()=='fi'?'fi-FI':'en-GB';
 const t=s=>lang()=='fi'&&FI[s]!=null?FI[s]:s;
 function tr(strs,...v){if(lang()=='fi'){const f=FI[strs.join('{}')];if(f!=null)return f.replace(/\{(\d)\}/g,(_,i)=>v[i])}return strs.reduce((a,s,i)=>a+s+(i<v.length?v[i]:''),'')}
@@ -2119,7 +2147,7 @@ function markQuick(L){const Q=L.filter(r=>r.src=='Manual'&&r.f=='quick');if(!Q.l
  for(const q of Q){const m=bank.find(b=>!used.has(b.id)&&Math.abs(Math.abs(b.a)-Math.abs(q.a))<0.011&&Math.sign(b.a)==Math.sign(q.a)&&Math.abs(dayDiff(b.d,q.d))<=5);if(m){used.add(m.id);q.k='x';q.c=t('Matched with bank');if(q.cat&&!S.ov[m.name.toLowerCase()]){m.c=q.cat}}}}
 
 /* ---------- settings page ---------- */
-const GICO={look:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg>',
+const GICO={inst:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>',look:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg>',
  tabs:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
  gen:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
  lock:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
@@ -2132,24 +2160,25 @@ function renderSettings(){const B=$('setBody');if(!B)return;try{UI}catch{return}
  const grp=(ico,title,body,id)=>`<section class="sGrp"${id?` id="${id}"`:''}><h3>${GICO[ico]}<span>${t(title)}</span></h3><div class="sCard">${body}</div></section>`;
  const chip=(attr,k,label,on,dis)=>`<button type="button" class="tChip ${on?'on':''}" ${attr}="${k}" aria-pressed="${on}" ${dis?'disabled':''}><span class="tick" aria-hidden="true">${on?'✓':'+'}</span>${esc(label)}</button>`;
  const tabs=[...$('nav').querySelectorAll('a')].map(a=>[a.getAttribute('href').slice(1),a.textContent]).filter(([k])=>k!='settings');
- let h=grp('look','Appearance',
+ let h=grp('gen','Language and menu',row('Language',`<div class="seg"><button type="button" id="lgFi" class="${lang()=='fi'?'on':''}">Suomi</button><button type="button" id="lgEn" class="${lang()!='fi'?'on':''}">English</button></div>`)+row('Menu on the phone',seg('nav',[['menu','Menu button'],['tabs','Tabs at the top'],['bottom','Bar at the bottom']]))+row('Menu on a computer',seg('navPc',[['menu','Menu button'],['side','Sidebar']]),'Used when the window is wide.'));
+ h+=grp('look','Appearance',
   `<div class="sRow col"><div class="sLab">${t('Style')}</div><div class="skins">${Object.entries(SKINS).map(([k,s])=>`<button type="button" class="skin ${(UI.skin||'minimal')==k?'on':''}" data-skin="${k}" aria-pressed="${(UI.skin||'minimal')==k}" style="background:${dark?s.bg[1]:s.bg[0]}"><span class="pv" style="background:${s.hero};color:${s.ink}"><b style="font-family:${s.font},sans-serif">Aa 1 240 €</b><span class="dots">${s.dots.map(c=>`<i style="background:${c}"></i>`).join('')}</span></span><span class="nm" style="color:${dark?'#eee':'#111'}">${(UI.skin||'minimal')==k?'✓ ':''}${s.n}</span></button>`).join('')}</div></div>`+
   row('Light or dark',seg('mode',[['auto','Auto'],['light','Light'],['dark','Dark']]),'Auto follows your phone.')+
   row('Text size',seg('fs',[['m','Normal'],['l','Large'],['xl','Extra large']]))+
-  row('Spacing',seg('density',[['normal','Roomy'],['compact','Compact']]))+
-  row('Menu on the phone',seg('nav',[['tabs','Tabs at the top'],['bottom','Bar at the bottom'],['menu','Menu button']])));
+  row('Spacing',seg('density',[['normal','Roomy'],['compact','Compact']])));
  h+=grp('tabs','Tabs and front page',
   `<div class="sRow col"><div class="sLab">${t('Tabs in the menu')}<small>${t('Tap to show or hide. Hidden tabs keep working, they are just not in the menu.')}</small></div><div class="chips">${tabs.map(([k,l])=>chip('data-fav',k,l,!(UI.hide||[]).includes(k),k=='data')).join('')}</div>${(UI.hide||[]).length?`<button type="button" id="favAll" class="linkBtn">${t('Show all tabs')}</button>`:''}</div>`+
   `<div class="sRow col"><div class="sLab">${t('Front page cards')}<small>${t('What the Overview page shows at the top.')}</small></div><div class="chips">${HOME.filter(([k])=>k!='ai'||SAMPLE).map(([k,l])=>chip('data-home',k,t(l),!(UI.homeHide||[]).includes(k))).join('')}</div></div>`);
- h+=grp('gen','General',
-  row('Language',`<div class="seg"><button type="button" id="lgFi" class="${lang()=='fi'?'on':''}">Suomi</button><button type="button" id="lgEn" class="${lang()!='fi'?'on':''}">English</button></div>`)+
+ h+=grp('gen','Time period',
   row('Time period',`<select id="perSel" aria-label="${esc(t('Time period'))}"></select>`,'Which time period every page shows.'));
+ h+=grp('inst','Install as an app',`<div class="sRow col">${installBlock()}</div>`);
  h+=grp('lock','App lock',UI.pin?row('PIN code',`<button type="button" id="pinOff">${t('Remove PIN')}</button>`,'A PIN is set. The app asks for it when opened and after a minute in the background.'):
   row('PIN code',`<div class="pinRow"><input id="pinNew" type="password" inputmode="numeric" maxlength="8" placeholder="1234" aria-label="PIN"><button type="button" id="pinSet">${t('Set PIN')}</button></div>`,'Ask for a PIN when the app opens. 4 to 8 digits.'));
  h+=grp('priv','Privacy',`<ul class="privList">${[['Saved only on this phone.','Everything you import or type stays in this app on this device.'],['Nothing is sent anywhere.','No account, no server of its own, no ads, no tracking.'],['Files are read on your phone.','Bank statements, tax files and payslips are not uploaded.'],['You decide about backups.','A backup is a file you save yourself. You can protect it with a password.'],['Works offline.','The app does not need an internet connection.']].concat(SAMPLE?[['One exception, only if you ask:','the optional Claude review on the Overview page. It shows exactly what would be sent and sends nothing until you confirm.']]:[]).map(([a,b])=>`<li><span class="ok" aria-hidden="true">✓</span><div><b>${t(a)}</b> ${t(b)}</div></li>`).join('')}</ul>`,'privacy-more');
  if(DBX)h+=grp('net','Optional online features',row('Weekly dividend check',`<label class="sw"><input type="checkbox" id="divSync" ${S.set.divSync?'checked':''}><span></span></label>`,S.set.divSync?'On. Your holdings are checked once a week.':'Off. Nothing is saved outside this phone.')+`<details class="sMore"><summary>${t('What does this do?')}</summary><p>${t("Off by default. When it is on, the names, amounts and values of your holdings and the dividends you received in the past year are saved to this app's own storage in your Claude account. A weekly Claude task reads them and looks up upcoming dividends online. Nobody else can see the data. When you turn it off, the saved copy is emptied.")}</p></details>`);
  h+=grp('data','Your data',row('Backup, restore and delete',`<a class="btnLink" href="#data">${t('Open')}</a>`,'At the bottom of the Import page.'));
  B.innerHTML=h;
+ B.querySelectorAll('[data-install]').forEach(b=>b.onclick=doInstall);
  B.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{UI.skin=b.dataset.skin;applyUI();renderSettings()});
  B.querySelectorAll('.seg button[data-k]').forEach(b=>b.onclick=()=>{UI[b.dataset.k]=b.dataset.v;applyUI();renderSettings()});
  B.querySelectorAll('[data-fav]').forEach(c=>c.onclick=()=>{const H=new Set(UI.hide||[]);H.has(c.dataset.fav)?H.delete(c.dataset.fav):H.add(c.dataset.fav);UI.hide=[...H];applyUI();renderSettings()});
@@ -2161,6 +2190,38 @@ function renderSettings(){const B=$('setBody');if(!B)return;try{UI}catch{return}
  if($('divSync'))$('divSync').onchange=async e=>{S.set.divSync=e.target.checked;save('set');if(S.set.divSync){lastPush='';startSync()}else await stopSync();renderSettings();refresh()};
  fillPer()}
 function uiDlg(){location.hash='settings'}
+
+/* ---------- install (PWA) ---------- */
+let DEFER=null;const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;const canInstall=()=>!!document.querySelector('link[rel=manifest]');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;try{renderSettings()}catch{}try{rWelcome()}catch{}});
+addEventListener('appinstalled',()=>{DEFER=null;try{renderSettings()}catch{}status(t('Installed. You will find Desire Less among your apps.'))});
+async function doInstall(){if(!DEFER)return;DEFER.prompt();try{await DEFER.userChoice}catch{}DEFER=null;try{renderSettings()}catch{}try{rWelcome()}catch{}}
+function installHow(){const ua=navigator.userAgent;const ios=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1),and=/android/i.test(ua),ff=/firefox/i.test(ua);
+ if(ios)return t('iPhone and iPad: open this page in Safari, tap the Share button and choose Add to Home Screen.');
+ if(and)return t('Android: open the browser menu ⋮ and choose Install app or Add to Home screen.');
+ if(ff)return t('Firefox on a computer cannot install apps. Open this page in Chrome or Edge and use the install icon in the address bar.');
+ return t('Computer: in Chrome or Edge, click the install icon at the right end of the address bar, or open the menu ⋮ and choose Install Desire Less.')}
+function installBlock(){if(isStandalone())return`<p class="mut" style="margin:0">${t('Desire Less is installed and running as an app.')}</p>`;
+ if(!canInstall())return`<p class="mut" style="margin:0">${t('This preview cannot be installed. The version published on GitHub Pages can be installed on Android, iPhone and a computer, and works without an internet connection.')}</p>`;
+ return DEFER?`<button type="button" class="pri instBtn" data-install>${t('Install Desire Less')}</button><p class="mut" style="margin:8px 0 0;font-size:14px">${t('It gets its own icon and window, opens quickly and works offline. Your data stays on this device.')}</p>`:`<p style="margin:0">${installHow()}</p>`}
+/* ---------- first-run welcome ---------- */
+function rWelcome(){const D=$('wDlg');if(!D||!D.open)return;const L=lang();const nav=UI.nav||'menu',npc=UI.navPc||'menu';
+ const seg=(attr,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button type="button" ${attr}="${v}" class="${cur==v?'on':''}" aria-pressed="${cur==v}">${t(l)}</button>`).join('')}</div>`;
+ D.innerHTML=`<div class="in wIn"><div class="wLogo"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/><circle cx="12" cy="12" r="2.4" fill="var(--s3)"/></svg><div><h2>${t('Welcome to Desire Less')}</h2><p class="mut">${t('Choose a few things to start. You can change them later in Settings.')}</p></div></div>
+ <h3>${t('Language')}</h3><div class="seg"><button type="button" data-wl="fi" class="${L=='fi'?'on':''}">Suomi</button><button type="button" data-wl="en" class="${L!='fi'?'on':''}">English</button></div>
+ <h3>${t('Menu on the phone')}</h3>${seg('data-wn',nav,[['menu','Menu button'],['tabs','Tabs at the top'],['bottom','Bar at the bottom']])}
+ <h3>${t('Menu on a computer')}</h3>${seg('data-wp',npc,[['menu','Menu button'],['side','Sidebar']])}
+ <h3>${t('Light or dark')}</h3>${seg('data-wm',UI.mode||'auto',[['auto','Auto'],['light','Light'],['dark','Dark']])}
+ <div class="wPriv"><span aria-hidden="true">🔒</span><span><b>${t('Your data stays on this phone.')}</b> ${t('Nothing is sent anywhere.')}</span></div>
+ ${canInstall()&&!isStandalone()?`<div class="wInst"><h3 style="margin-top:0">${t('Install as an app')}</h3>${installBlock()}</div>`:''}
+ <button type="button" class="pri" id="wGo" style="width:100%;min-height:54px;font-size:18px;margin-top:18px">${t('Start')}</button></div>`;
+ D.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{if(lang()!=b.dataset.wl)$('langBtn').click();rWelcome()});
+ D.querySelectorAll('[data-wn]').forEach(b=>b.onclick=()=>{UI.nav=b.dataset.wn;applyUI();rWelcome()});
+ D.querySelectorAll('[data-wp]').forEach(b=>b.onclick=()=>{UI.navPc=b.dataset.wp;applyUI();rWelcome()});
+ D.querySelectorAll('[data-wm]').forEach(b=>b.onclick=()=>{UI.mode=b.dataset.wm;applyUI();rWelcome()});
+ D.querySelectorAll('[data-install]').forEach(b=>b.onclick=doInstall);
+ $('wGo').onclick=()=>{UI.welcomed=1;applyUI();D.close();try{renderSettings()}catch{}}}
+function welcome(){const D=$('wDlg');if(!D||UI.welcomed)return;if(!D.open)D.showModal();rWelcome();D.addEventListener('cancel',e=>e.preventDefault())}
 
 /* --- master render --- */
 function rV2(){for(const f of [renderSettings,rBudget2,rRules,rOvCards,rSankey,rWf,rCalHeat,rYoYc,rTree,rDivGrid,rMC,rGoalTL,rDesire,rMap,fillPer])try{f()}catch(e){console.error(e)}requestAnimationFrame(()=>{try{rSpark();addExports()}catch(e){console.error(e)}})}
@@ -2176,12 +2237,12 @@ const SKINS={minimal:{n:'Minimal',f:'',bg:['#fff','#0b0c0d'],hero:'#b8f5d0',ink:
 const UI=(()=>{try{return JSON.parse(localStorage.getItem('dl_ui')||'{}')}catch{return{}}})();
 function loadFont(k){/* all fonts are bundled in fonts/ */}
 function applyNav(){const H=UI.hide||[];let grp=null,any=false;const fin=()=>{if(grp)grp.hidden=!any};for(const el of $('nav').children){if(el.classList.contains('grp')){fin();grp=el;any=false;continue}if(el.tagName=='A'){const tb=el.getAttribute('href').slice(1);el.hidden=tb!='data'&&tb!='settings'&&H.includes(tb);if(!el.hidden)any=true}}fin()}
-function applyUI(){document.title=lang()=='fi'?'Desire Less – Kuluta vähemmän':'Desire Less – Spend less';applyNav();const d=document.documentElement;d.dataset.skin=UI.skin||'minimal';if(UI.mode&&UI.mode!='auto')d.dataset.theme=UI.mode;else delete d.dataset.theme;d.dataset.nav=UI.nav||'tabs';d.dataset.density=UI.density||'normal';d.dataset.fs=UI.fs||'m';loadFont(d.dataset.skin);try{localStorage.setItem('dl_ui',JSON.stringify(UI))}catch{}
+function applyUI(){document.title=lang()=='fi'?'Desire Less – Kuluta vähemmän':'Desire Less – Spend less';applyNav();const d=document.documentElement;d.dataset.skin=UI.skin||'minimal';if(UI.mode&&UI.mode!='auto')d.dataset.theme=UI.mode;else delete d.dataset.theme;d.dataset.nav=UI.nav||'menu';d.dataset.navpc=UI.navPc||'menu';d.dataset.density=UI.density||'normal';d.dataset.fs=UI.fs||'m';loadFont(d.dataset.skin);try{localStorage.setItem('dl_ui',JSON.stringify(UI))}catch{}
  const m=getComputedStyle(d).colorScheme;document.querySelector('meta[name=theme-color]')?.setAttribute('content',getComputedStyle(document.body).backgroundColor);redrawAll()}
 function redrawAll(){for(const k in charts){if(!$(k)){delete charts[k];continue}try{charts[k]()}catch{}}}
-setTimeout(()=>{try{renderSettings()}catch{}},0);$('tbMenu').onclick=()=>{$('nav').classList.add('open')};$('navClose').onclick=()=>$('nav').classList.remove('open');
-$('nav').addEventListener('click',e=>{if(e.target.closest('a'))$('nav').classList.remove('open')});
-addEventListener('hashchange',()=>{const a=document.querySelector('nav a.on');if(a)$('tbTitle').textContent=a.textContent;if(UI.nav=='bottom'||!UI.nav)a&&a.scrollIntoView({inline:'center',block:'nearest'})});
+setTimeout(()=>{try{renderSettings()}catch{}try{welcome()}catch{}},0);$('tbMenu').onclick=()=>{$('nav').classList.add('open');document.body.classList.add('navOpen')};$('navClose').onclick=()=>{$('nav').classList.remove('open');document.body.classList.remove('navOpen')};$('navBack').onclick=()=>$('navClose').click();addEventListener('keydown',e=>{if(e.key=='Escape'&&$('nav').classList.contains('open'))$('navClose').click()});
+$('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classList.remove('open');document.body.classList.remove('navOpen')}});
+addEventListener('hashchange',()=>{const a=document.querySelector('nav a.on');if(a)$('tbTitle').textContent=a.textContent;if(UI.nav=='bottom')a&&a.scrollIntoView({inline:'center',block:'nearest'})});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
 /* extra charts */
 function rOvMore(){const el=$('cYrCum');if(!el)return;if(!R.length){el.innerHTML='';return}const Y=new Date().getFullYear(),mk=(y)=>{let c=0;return[...Array(12)].map((_,i)=>{const k=y+'-'+String(i+1).padStart(2,'0');const m=A.M.find(x=>x.k==k);if(!m)return null;c+=m.i-m.o;return c})};
@@ -2194,7 +2255,7 @@ applyUI();lockScreen();fillPer();{const a=document.querySelector('nav a.on');if(
 $('aiBtn').onclick=aiPreview;$('aiSend').onclick=aiRun;$('aiCancel').onclick=()=>{if(aiCtl){aiCtl.abort();aiCtl=null}$('aiConfirm').hidden=true;AIP=null;$('aiSend').textContent=t('Send and get the review');$('aiOut').textContent=S.set.aiLast?S.set.aiLast.t:''};if(S.set.aiLast){$('aiOut').textContent=S.set.aiLast.t;$('aiFoc').value=S.set.aiLast.foc||'all';$('aiAt').textContent=tr`Analysed ${new Date(S.set.aiLast.at).toLocaleString(loc())}`}
 }
 </script>
-<dialog id="uiDlg"></dialog>
+<dialog id="uiDlg"></dialog><dialog id="wDlg" aria-label="Welcome"></dialog>
 <button id="qFab" aria-label="Add">+</button><dialog id="qDlg"></dialog><dialog id="hDlg" class="sheet"></dialog>
 <dialog id="gDlg"></dialog>
 <footer class="band mut" id="disc" style="font-size:13px;border-top:1px solid var(--line)">Desire Less is a personal finance tool, not investment, tax or legal advice. Tax figures are estimates. Your data is saved only on this device and is not sent anywhere.</footer>
