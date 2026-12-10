@@ -154,6 +154,7 @@ body{padding-bottom:90px}.setWrap{max-width:720px}.setWrap>h2{margin-bottom:14px
 .wIn{padding:22px 20px}.wIn h3{margin:18px 0 6px;font-size:16px}.wIn .seg{margin:0}.wLogo{display:flex;gap:14px;align-items:center}.wLogo h2{margin:0 0 4px;font-size:24px}.wLogo p{margin:0}
 .wPriv{display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--s3) 14%,var(--soft));border-radius:14px;padding:12px 14px;margin-top:18px;line-height:1.4}.wPriv>span:first-child{font-size:22px}
 .wInst{background:var(--soft);border-radius:14px;padding:14px;margin-top:12px}.instBtn{min-height:50px;font-size:17px;width:100%}
+section.noData .band>*:not(h2):not(.ndNote):not(.perNote){display:none!important}section.noData>.band~.band{display:none}section.noData .hero{display:none}
 </style><script type="text/dl-defer">new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 
 <style>
@@ -1041,6 +1042,8 @@ const FI={
 'Welcome to Desire Less':'Tervetuloa Desire Lessiin',
 'Choose a few things to start. You can change them later in Settings.':'Valitse aluksi muutama asia. Voit muuttaa niitä myöhemmin Asetuksista.',
 'Start':'Aloita',
+'No transactions yet. Import a bank statement on the Import tab, add expenses with the + button, or try the example data.':'Ei vielä tapahtumia. Tuo tiliote Tuonti-sivulla, lisää menoja +-napilla tai kokeile esimerkkidataa.',
+'Go to Import':'Siirry tuontiin',
 'All':'Kaikki','{} transactions, net {}':'{0} tapahtumaa, netto {1}','. Showing the newest 300.':'. Näytetään 300 uusinta.','Category for {}':'Luokka: {0}','None yet.':'Ei vielä yhtään.','Display error: {}':'Näyttövirhe: {0}'
 };
 function project(o){/* o:{start,monthly,ret,growth,years} -> yearly [{y,bal,contrib}] */const r=Math.pow(1+o.ret/100,1/12)-1;let b=o.start,c=o.start,m=o.monthly;const out=[{y:0,bal:b,contrib:c}];for(let y=1;y<=o.years;y++){for(let i=0;i<12;i++){b=b*(1+r)+m;c+=m}out.push({y,bal:b,contrib:c});m*=1+o.growth/100}return out}
@@ -1780,7 +1783,9 @@ function mergeHold(rows){const M=new Map();for(const r of rows){const k=r.n.toLo
 const TABS=['overview','cashflow','spending','savings','budget','loan','invest','calendar','gains','tax','forecast','goals','transactions','data','settings'];
 let LASTTAB=null;function route(){const h=location.hash.slice(1);const tb=TABS.includes(h)?h:'overview';if(LASTTAB&&LASTTAB!=tb)scrollTo(0,0);LASTTAB=tb;document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id=='t-'+tb));document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')=='#'+tb;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});tip.hidden=true;requestAnimationFrame(()=>Object.entries(charts).forEach(([k,f])=>{if($(k))f();else delete charts[k]}))}
 addEventListener('hashchange',route);
-function refresh(){autoBook();analyse();balances();const safe=f=>{try{f()}catch(e){console.error(e);status(tr`Display error: ${e.message}`)}};[rOverview,rCash,rCashX,rSpend,rSpendX,rSave,rBudget,rForecast,rInvest,rCal,rGains,rTax,rLoan,rFcMore,rSaveMore,()=>window.rOvMore&&rOvMore(),()=>window.rFixFlex&&rFixFlex(),rFcX,rGoals,fillFilters,rTx,rPay,rData,rDataSum,rV2].forEach(safe);pushHoldings()}
+function refresh(){autoBook();analyse();balances();const safe=f=>{try{f()}catch(e){console.error(e);status(tr`Display error: ${e.message}`)}};[rOverview,rCash,rCashX,rSpend,rSpendX,rSave,rBudget,rForecast,rInvest,rCal,rGains,rTax,rLoan,rFcMore,rSaveMore,()=>window.rOvMore&&rOvMore(),()=>window.rFixFlex&&rFixFlex(),rFcX,rGoals,fillFilters,rTx,rPay,rData,rDataSum,rV2,noData].forEach(safe);pushHoldings()}
+const TXTABS=['cashflow','spending','savings','budget'];
+function noData(){const none=!R.length;for(const id of TXTABS){const sec=$('t-'+id);if(!sec)continue;const band=sec.querySelector('.band');if(!band)continue;let n=band.querySelector(':scope>.ndNote');if(none&&!n){n=document.createElement('div');n.className='ndNote empty';n.innerHTML=`<p style="margin:0 0 12px">${esc(t('No transactions yet. Import a bank statement on the Import tab, add expenses with the + button, or try the example data.'))}</p><a class="btnLink" href="#data">${esc(t('Go to Import'))}</a>`;const h=band.querySelector('h2');h?h.after(n):band.prepend(n)}if(n)n.hidden=!none;sec.classList.toggle('noData',none);if(none&&id=='savings'&&$('svHead'))$('svHead').textContent=t('How much can you save?');if(none)sec.querySelectorAll('svg').forEach(v=>{v.innerHTML=''})}}
 /* ===================== v2: Fable's ideas ===================== */
 const uiS=()=>{try{return UI}catch{return{}}};
 /* --- generic file save --- */
