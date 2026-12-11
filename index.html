@@ -155,6 +155,8 @@ body{padding-bottom:90px}.setWrap{max-width:720px}.setWrap>h2{margin-bottom:14px
 .wPriv{display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--s3) 14%,var(--soft));border-radius:14px;padding:12px 14px;margin-top:18px;line-height:1.4}.wPriv>span:first-child{font-size:22px}
 .wInst{background:var(--soft);border-radius:14px;padding:14px;margin-top:12px}.instBtn{min-height:50px;font-size:17px;width:100%}
 section.noData .band>*:not(h2):not(.ndNote):not(.perNote){display:none!important}section.noData>.band~.band{display:none}section.noData .hero{display:none}
+.fxList{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}.fxList span{white-space:nowrap}
+.symList{display:flex;flex-direction:column;gap:8px}.symList label{display:grid;grid-template-columns:1fr 130px;gap:10px;align-items:center}.symList label span small{display:block;color:var(--mut);font-size:12.5px}.symList input{min-height:42px;text-transform:uppercase;width:100%}
 </style><script type="text/dl-defer">new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 
 <style>
@@ -295,6 +297,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
  <div class="res" id="divGrowK" style="margin-top:12px"></div><p class="mut">Assumes your current dividend yield stays the same while dividends and share prices both grow by the rate above, plus your monthly investing from the Forecast tab.</p></div>
  <h3 style="margin-top:26px">Money moved to investments (from your statements)</h3><div class="rows" id="invRows"></div>
  <h3 style="margin-top:30px">Holdings</h3>
+ <p class="mut" id="pxLine" hidden></p>
  <div class="hSort"><label for="hSort">Sort by</label><select id="hSort"></select><button type="button" id="hSortDir" aria-label="Reverse order">⇅</button></div>
  <div class="scroll"><table class="stack" id="tHold"><thead><tr><th>Holding</th><th>Type</th><th class="n">Value</th><th class="n">Gain</th><th class="n">Dividends / yr</th><th class="n">Return</th><th></th></tr></thead><tbody></tbody></table></div><button id="hAdd" style="margin-top:10px">+ Add holding</button>
  <div id="invYield" style="margin-top:26px"></div>
@@ -382,7 +385,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 </div></section>
 <section class="tab" id="t-settings"><div class="band setWrap">
  <h2>Settings</h2>
- <a class="privBanner" href="#privacy-more" onclick="event.preventDefault();document.getElementById('privacy-more').scrollIntoView({behavior:'smooth'})"><span class="pIco" aria-hidden="true">🔒</span><span><b>Your data stays on this phone.</b> Nothing is sent anywhere.</span></a>
+ <a class="privBanner" href="#privacy-more" onclick="event.preventDefault();document.getElementById('privacy-more').scrollIntoView({behavior:'smooth'})"><span class="pIco" aria-hidden="true">🔒</span><span id="privBanTxt"><b>Your data stays on this phone.</b> Nothing is sent anywhere.</span></a>
  <div id="setBody"></div><button id="langBtn" hidden>FI</button>
 </div></section>
 
@@ -1044,6 +1047,59 @@ const FI={
 'Start':'Aloita',
 'No transactions yet. Import a bank statement on the Import tab, add expenses with the + button, or try the example data.':'Ei vielä tapahtumia. Tuo tiliote Tuonti-sivulla, lisää menoja +-napilla tai kokeile esimerkkidataa.',
 'Go to Import':'Siirry tuontiin',
+'Exchange rates (optional)':'Valuuttakurssit (valinnainen)',
+'Fetch exchange rates':'Hae valuuttakurssit',
+'Fetching…':'Haetaan…',
+'Rates of {} from the European Central Bank.':'Euroopan keskuspankin kurssit {0}.',
+'Off. The app does not connect anywhere.':'Pois päältä. Sovellus ei ota yhteyttä minnekään.',
+'Update now':'Päivitä nyt',
+'Could not fetch the exchange rates. Check the internet connection and try again.':'Valuuttakursseja ei saatu haettua. Tarkista nettiyhteys ja yritä uudelleen.',
+'When it is on, the app fetches the euro reference rates of the European Central Bank once a day from the free Frankfurter service (frankfurter.dev). The request contains no information about you or your money: the same list of rates is downloaded for everyone. Like any web request, the service sees your internet address.':'Kun toiminto on päällä, sovellus hakee kerran päivässä Euroopan keskuspankin euron viitekurssit ilmaisesta Frankfurter-palvelusta (frankfurter.dev). Pyynnössä ei ole mitään tietoa sinusta tai rahoistasi: kaikki lataavat saman kurssilistan. Kuten minkä tahansa verkkopyynnön kohdalla, palvelu näkee IP-osoitteesi.',
+'The rates are used to update the euro value of foreign holdings, to show the euro price when you add a foreign purchase or sale, and to convert a foreign average price at the exchange rate of the purchase day.':'Kursseilla päivitetään ulkomaisten omistusten euroarvo, näytetään euromääräinen hinta ulkomaista ostoa tai myyntiä lisättäessä ja muunnetaan ulkomaan valuutan keskihinta ostopäivän kurssilla.',
+'Exchange rates: Frankfurter (frankfurter.dev), source European Central Bank. Reference rates are not the rates your bank or broker uses.':'Valuuttakurssit: Frankfurter (frankfurter.dev), lähde Euroopan keskuspankki. Viitekurssit eivät ole samoja kuin pankkisi tai välittäjäsi käyttämät kurssit.',
+'Exchange rates are on.':'Valuuttakurssit ovat päällä.',
+'The app downloads the daily rates of the European Central Bank. No information about you is sent.':'Sovellus lataa Euroopan keskuspankin päivittäiset kurssit. Sinusta ei lähetetä mitään tietoja.',
+'ECB rate {} €: price {}, so fees and currency costs about {}':'EKP:n kurssi {0} €: hinta {1}, joten kuluja ja valuuttakuluja noin {2}',
+'At the ECB rate this is about {} before fees':'EKP:n kurssilla tämä on noin {0} ennen kuluja',
+'Purchase date (fills in the ECB rate of that day)':'Ostopäivä (täyttää sen päivän EKP:n kurssin)',
+'ECB rate on {}: 1 {} = {} €. Rates are published on weekdays; for a weekend the previous weekday is used.':'EKP:n kurssi {0}: 1 {1} = {2} €. Kurssit julkaistaan arkipäivisin; viikonlopulle käytetään edellisen arkipäivän kurssia.',
+'Share prices (optional)':'Osakekurssit (valinnainen)',
+'Fetch share prices':'Hae osakekurssit',
+'Last fetched {}.':'Haettu viimeksi {0}.',
+'Not fetched yet.':'Ei vielä haettu.',
+'Price service':'Kurssipalvelu',
+'All exchanges, also Helsinki. Free key: 20 price fetches a day.':'Kaikki pörssit, myös Helsinki. Ilmainen avain: 20 kurssihakua päivässä.',
+'US stocks only on the free plan. Free key: 800 price fetches a day.':'Ilmaisella avaimella vain USA:n osakkeet. Ilmainen avain: 800 kurssihakua päivässä.',
+'Your API key':'API-avaimesi',
+'Register for free at {}, copy your API key and paste it here. The key is saved only on this device and is not included in backups.':'Rekisteröidy ilmaiseksi osoitteessa {0}, kopioi API-avaimesi ja liitä se tähän. Avain tallennetaan vain tälle laitteelle, eikä sitä tallenneta varmuuskopioon.',
+'Paste the key':'Liitä avain',
+'Remove the key':'Poista avain',
+'Ticker symbols':'Osaketunnukset',
+'For example NOKIA.HE for Helsinki, AAPL for the US, VOLV-B.ST for Stockholm. Suggestions are filled in for well-known shares; check them.':'Esimerkiksi NOKIA.HE Helsingille, AAPL USA:lle, VOLV-B.ST Tukholmalle. Tunnetuille osakkeille tarjotaan ehdotus; tarkista se.',
+'symbol':'tunnus',
+'Use the suggestions':'Käytä ehdotuksia',
+'Save symbols':'Tallenna tunnukset',
+'Update prices now':'Päivitä kurssit nyt',
+'What is sent?':'Mitä lähetetään?',
+'When this is on, the app sends the ticker symbols of your holdings and your API key to the price service you chose, once a day or when you press Update. Quantities, values, purchase prices and everything else stay on this device. The service can see which shares you follow and your internet address.':'Kun toiminto on päällä, sovellus lähettää omistustesi osaketunnukset ja API-avaimesi valitsemallesi kurssipalvelulle kerran päivässä tai kun painat Päivitä. Määrät, arvot, ostohinnat ja kaikki muu pysyvät tällä laitteella. Palvelu näkee, mitä osakkeita seuraat, sekä IP-osoitteesi.',
+'Prices can be delayed by about 15 minutes or be the previous closing price. Foreign prices are converted to euros with the ECB rates, so turn on exchange rates as well.':'Kurssit voivat olla noin 15 minuuttia viiveellä tai edellisen päivän päätöskursseja. Ulkomaiset kurssit muunnetaan euroiksi EKP:n kursseilla, joten kytke myös valuuttakurssit päälle.',
+'Share prices: EODHD or Twelve Data, with your own key. Their free plans are for personal use.':'Osakekurssit: EODHD tai Twelve Data omalla avaimellasi. Niiden ilmaiset paketit on tarkoitettu henkilökohtaiseen käyttöön.',
+'The API key was not accepted.':'API-avainta ei hyväksytty.',
+'The daily limit of your free key is used up. Try again tomorrow.':'Ilmaisen avaimesi päiväraja on käytetty. Yritä huomenna uudelleen.',
+'Twelve Data covers only US stocks on the free plan. Use EODHD for Helsinki and other exchanges.':'Twelve Datan ilmainen paketti kattaa vain USA:n osakkeet. Käytä EODHD:tä Helsingin ja muiden pörssien osakkeille.',
+'Add ticker symbols to your holdings first.':'Lisää ensin omistuksille osaketunnukset.',
+'{} prices updated.':'{0} kurssia päivitetty.',
+'No price for: {}. Check the symbol.':'Ei kurssia: {0}. Tarkista tunnus.',
+'Turn on exchange rates to convert: {}.':'Kytke valuuttakurssit päälle, jotta nämä voidaan muuntaa: {0}.',
+'The price service did not answer.':'Kurssipalvelu ei vastannut.',
+'Could not reach the price service. Check the internet connection. A preview inside Claude may block the connection; the version on GitHub Pages can fetch prices.':'Kurssipalveluun ei saatu yhteyttä. Tarkista nettiyhteys. Claude-esikatselu voi estää yhteyden; GitHub Pagesin versio pystyy hakemaan kurssit.',
+'Key saved.':'Avain tallennettu.',
+'Symbols saved.':'Tunnukset tallennettu.',
+'Share prices are on.':'Osakekurssit ovat päällä.',
+'The ticker symbols of your holdings are sent to the price service you chose. Quantities and values are not sent.':'Omistustesi osaketunnukset lähetetään valitsemallesi kurssipalvelulle. Määriä tai arvoja ei lähetetä.',
+'Only the ticker symbols are sent, to fetch share prices.':'Vain osaketunnukset lähetetään kurssien hakua varten.',
+'Ticker symbol (for share prices)':'Osaketunnus (kurssihakua varten)',
+'Prices fetched {}':'Kurssit haettu {0}',
 'All':'Kaikki','{} transactions, net {}':'{0} tapahtumaa, netto {1}','. Showing the newest 300.':'. Näytetään 300 uusinta.','Category for {}':'Luokka: {0}','None yet.':'Ei vielä yhtään.','Display error: {}':'Näyttövirhe: {0}'
 };
 function project(o){/* o:{start,monthly,ret,growth,years} -> yearly [{y,bal,contrib}] */const r=Math.pow(1+o.ret/100,1/12)-1;let b=o.start,c=o.start,m=o.monthly;const out=[{y:0,bal:b,contrib:c}];for(let y=1;y<=o.years;y++){for(let i=0;i<12;i++){b=b*(1+r)+m;c+=m}out.push({y,bal:b,contrib:c});m*=1+o.growth/100}return out}
@@ -1721,6 +1777,7 @@ function rInvest(){const H=S.hold;const tv=A.hold;const wr=tv?H.reduce((s,h)=>s+
  $('hSort').innerHTML=[['val','Largest value'],['name','Name A–Z'],['gain','Biggest gain €'],['gainp','Biggest gain %'],['loss','Biggest loss'],['div','Most dividends'],['ret','Expected return'],['type','Type'],['avg','Average price']].map(([k,l])=>`<option value="${k}" ${HS==k?'selected':''}>${t(l)}</option>`).join('');
  $('hSort').onchange=e=>{S.set.hSort=e.target.value;S.set.hSortRev=0;save('set');rInvest()};$('hSortDir').onclick=()=>{S.set.hSortRev=S.set.hSortRev?0:1;save('set');rInvest()};$('hSortDir').classList.toggle('on',!!S.set.hSortRev);
  const [kf,dir]=SK[HS]||SK.val;const ord=H.map((h,i)=>[h,i]).sort((a,b)=>{const x=kf(a[0]),y=kf(b[0]);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x=='string'?x.localeCompare(y,'fi'):x-y)*dir*HD});
+ {const L=$('pxLine');if(L){const d=pxChange();L.hidden=!(pxOn()&&S.set.pxAt);if(!L.hidden)L.innerHTML=`${esc(tr`Prices fetched ${new Date(+S.set.pxAt).toLocaleString(loc(),{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}`)}${d!=null?` · ${esc(t('Today'))} <b class="${d>=0?'pos':'neg'}">${d>=0?'+':'−'}${eur(Math.abs(d))}</b>`:''} · <a href="#settings" onclick="setTimeout(()=>document.getElementById('pxGrp')?.scrollIntoView(),300)">${esc(t('Settings'))}</a>`}}
  $('tHold').tBodies[0].innerHTML=ord.map(([h,i])=>{const g=h.c?(+h.v)-(+h.c):null,nd=netDivFor(h.n);return`<tr><td>${esc(h.n)}${h.q?`<br><span class="mut">${nf(+h.q)} ${t('pcs')}${avgP(h)!=null?` · ${t('avg.')} ${eur(avgP(h),2)}`:''}</span>`:''}${h.cx?`<br><small class="hWarnS">${t('purchase price estimated')}</small>`:''}</td><td>${esc(t(h.t))}</td><td class="n">${eur(+h.v)}</td><td class="n ${g==null?'':g<0?'neg':'pos'}">${g==null?'–':eur(g)+' ('+pct(g/h.c)+')'}${g!=null&&nd?`<br><small class="mut">${tr`with dividends ${eur(g+nd)}`}</small>`:''}</td><td class="n">${eur((+h.v)*dyOf(h)/100)}</td><td class="n">${nf(+h.r||0,1).replace(/[.,]0$/,'')} %</td><td class="n"><button data-i="${i}" aria-label="${esc(tr`Edit ${h.n}`)}">${t('Edit')}</button></td></tr>`}).join('')||`<tr><td colspan="7" class="mut">${t('No holdings yet.')}</td></tr>`;
  $('tHold').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>hEdit(+b.dataset.i));
  $('pK').innerHTML=[['Total value',eur(tv)],['Gain',eur(tv-cost)],['Dividends / year',eur(tv*wy/100)],['Dividends / month',eur(tv*wy/1200)],['Weighted return',nf(wr,1)+' %'],['Weighted yield',nf(wy,2)+' %']].map(([l,v])=>`<div style="background:var(--bg)"><small style="color:var(--mut)">${t(l)}</small><b>${v}</b></div>`).join('');
@@ -2058,13 +2115,13 @@ function hEdit(i){const D=$('hDlg');const nw=i==null;const h=nw?{n:'',t:'Stock',
  D.innerHTML=`<form class="in" id="hForm"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${nw?t('Add holding'):t('Edit holding')}</h2><button type="button" id="hClose" aria-label="${t('Close')}">✕</button></div>
  <div class="hF"><label class="wide">${t('Name')}<input id="hN" value="${esc(h.n)}" required></label>
  <label>${t('Type')}<select id="hT">${['Stock','ETF','Fund','Bond','Savings account','Crypto'].map(x=>`<option value="${x}" ${h.t==x?'selected':''}>${t(x)}</option>`).join('')}</select></label>
- <label>${t('Quantity')}<input id="hQ" inputmode="decimal" value="${n2(h.q)}" placeholder="${t('pcs')}"></label></div>
+ <label>${t('Quantity')}<input id="hQ" inputmode="decimal" value="${n2(h.q)}" placeholder="${t('pcs')}"></label><label class="wide">${t('Ticker symbol (for share prices)')}<input id="hSym" value="${esc(h.sym||'')}" placeholder="${esc(tGuess(h.n)||'NOKIA.HE')}" autocapitalize="characters" spellcheck="false"></label></div>
  <h3 class="hH">${t('What you paid, in euros')}</h3>
  <div class="hF"><label>${t('Average price')} €/${t('pcs')}<input id="hAp" inputmode="decimal" value="${n2(ap)}"></label><label>${t('Total cost')} €<input id="hC" inputmode="decimal" value="${n2(h.c)}"></label></div>
  <p class="mut hNote">${t('Include the fees. For a foreign share, use the euro amount that left your account, not the price in dollars or crowns.')}</p>
  ${h.cx?`<p class="hWarn">${t('This purchase price was converted from a foreign currency at today\'s exchange rate, so it can be a little off. Check it against your broker\'s transactions.')}</p>`:''}
  ${ft?`<div class="hSug"><div><b>${t('From your transactions')}</b><br>${tr`${nf(ft.q)} pcs, ${eur(ft.c,2)} (${eur(ft.c/ft.q,2)} per piece)`}${h.q!=null&&Math.abs(ft.q-h.q)>1e-6?`<br><small class="mut">${tr`The transactions add up to ${nf(ft.q)} pieces but you hold ${nf(h.q)}. Some purchases may be missing from the imported files.`}</small>`:''}</div><button type="button" id="hUse">${t('Use')}</button></div>`:''}
- <details class="hFx"><summary>${t('Convert from a foreign-currency average price')}</summary><div class="hF"><label>${t('Average price')}<input id="hGav" inputmode="decimal" placeholder="${t('e.g. 182,40')}"></label><label>${t('Currency')}<select id="hCur">${CURS.filter(c=>c!='EUR').map(c=>`<option ${h.cur==c?'selected':''}>${c}</option>`).join('')}</select></label><label class="wide">${t('Exchange rate when you bought: 1 unit of the currency in euros')}<input id="hRate" inputmode="decimal" placeholder="${t('e.g. 0,92')}"></label></div><button type="button" id="hConv">${t('Calculate euros')}</button><p class="mut hNote">${t('Brokers such as Nordnet show the average price of foreign shares in their own currency. The euro value of a purchase depends on the exchange rate on the day you bought.')}</p></details>
+ <details class="hFx"><summary>${t('Convert from a foreign-currency average price')}</summary><div class="hF"><label>${t('Average price')}<input id="hGav" inputmode="decimal" placeholder="${t('e.g. 182,40')}"></label><label>${t('Currency')}<select id="hCur">${CURS.filter(c=>c!='EUR').map(c=>`<option ${h.cur==c?'selected':''}>${c}</option>`).join('')}</select></label>${fxOn()?`<label class="wide">${t('Purchase date (fills in the ECB rate of that day)')}<input type="date" id="hDate" max="${todayISO()}"></label>`:''}<label class="wide">${t('Exchange rate when you bought: 1 unit of the currency in euros')}<input id="hRate" inputmode="decimal" placeholder="${t('e.g. 0,92')}"></label></div><p class="mut hNote" id="hFxMsg"></p><button type="button" id="hConv">${t('Calculate euros')}</button><p class="mut hNote">${t('Brokers such as Nordnet show the average price of foreign shares in their own currency. The euro value of a purchase depends on the exchange rate on the day you bought.')}</p></details>
  <h3 class="hH">${t('Value now')}</h3>
  <div class="hF"><label>${t('Value')} €<input id="hV" inputmode="decimal" value="${n2(h.v)}" required></label><label>${t('Dividend yield %')}<input id="hDy" inputmode="decimal" value="${n2(h.dy)}"></label><label>${t('Expected return %/yr')}<input id="hR" inputmode="decimal" value="${n2(h.r)}"></label></div>
  <div class="hBtns"><button class="pri" id="hSave">${t('Save changes')}</button>${nw?'':`<button type="button" id="hDel" class="hDel">${t('Remove holding')}</button>`}</div><p class="mut hNote" id="hMsg"></p></form>`;
@@ -2072,11 +2129,13 @@ function hEdit(i){const D=$('hDlg');const nw=i==null;const h=nw?{n:'',t:'Stock',
  $('hAp').oninput=()=>sync('ap');$('hC').oninput=()=>sync('c');$('hQ').oninput=()=>sync('c');
  if($('hUse'))$('hUse').onclick=()=>{$('hQ').value=n2(ft.q);$('hC').value=n2(ft.c);sync('c');$('hMsg').textContent=t('Filled in from your transactions. Remember to save.')};
  $('hConv').onclick=()=>{const g=num('hGav'),r=num('hRate'),q=num('hQ');if(!(g>0)){$('hGav').focus();return}if(!(r>0)){$('hRate').focus();return}if(!(q>0)){$('hQ').focus();return}$('hAp').value=n2(g*r);sync('ap');$('hMsg').textContent=t('Converted. Add the fees to the total if you know them, then save.')};
+ const fxFill=async()=>{const d=$('hDate')&&$('hDate').value,c=$('hCur').value;if(!d)return;$('hFxMsg').textContent=t('Fetching…');const e=await fxOnDate(c,d);if(e){$('hRate').value=String(Math.round(e*1e4)/1e4).replace('.',',');$('hFxMsg').textContent=tr`ECB rate on ${d.split('-').reverse().join('.')}: 1 ${c} = ${nf(e,4)} €. Rates are published on weekdays; for a weekend the previous weekday is used.`}else $('hFxMsg').textContent=t('Could not fetch the exchange rates. Check the internet connection and try again.')};
+ if($('hDate')){$('hDate').onchange=fxFill;$('hCur').onchange=fxFill}
  $('hClose').onclick=()=>D.close();
  let del=0;if($('hDel'))$('hDel').onclick=()=>{if(Date.now()-del>4000){del=Date.now();$('hDel').textContent=t('Tap again to remove');return}S.hold.splice(i,1);save('hold');D.close();refresh()};
  $('hForm').onsubmit=e=>{e.preventDefault();const n=$('hN').value.trim().slice(0,80),v=num('hV');if(!n){$('hN').focus();return}if(!(v>=0)){$('hV').focus();return}
   const q=num('hQ'),c=num('hC'),dy=num('hDy'),r=num('hR');const o=nw?{f:'manual'}:S.hold[i];Object.assign(o,{n,t:$('hT').value,q:q>0?q:null,v:Math.round(v*100)/100,c:c>=0?Math.round(c*100)/100:null,dy:isFinite(dy)?dy:0,r:isFinite(r)?r:6});
-  if(!nw&&(c!==h.c))delete o.cx;if(nw)S.hold.push(o);save('hold');D.close();refresh()};
+  if(!nw&&(c!==h.c))delete o.cx;{const sy=symNorm($('hSym').value).slice(0,24);if(sy)o.sym=sy;else delete o.sym}if(nw)S.hold.push(o);save('hold');D.close();refresh()};
  if(!D.open)D.showModal()}
 
 /* ---------- quick add ---------- */
@@ -2115,19 +2174,20 @@ function qOpen(type){const D=$('qDlg');if(type)QT=type;else if(!D.open){const tb
  D.querySelectorAll('[data-qc]').forEach(b=>b.onclick=()=>{QC=b.dataset.qc;D.querySelectorAll('[data-qc]').forEach(x=>x.classList.toggle('on',x==b));$('qA').focus()});
  D.querySelectorAll('[data-qs]').forEach(b=>b.onclick=()=>{const k=keep();QSEC=b.dataset.qs;qOpen(QT);$('qA').value=k.a||'';if($('qQ'))$('qQ').value=k.q||'';if($('qPx'))$('qPx').value=k.f||'';if($('qTax'))$('qTax').value=k.x||'';qCalc()});
  D.querySelectorAll('[data-qd]').forEach(b=>b.onclick=()=>{QD=+b.dataset.qd;D.querySelectorAll('[data-qd],.qDateBtn').forEach(x=>x.classList.toggle('on',x==b))});
- $('qDate').onchange=e=>{if(!e.target.value)return;QD=9;QDATE=e.target.value>todayISO()?todayISO():e.target.value;const L=D.querySelector('.qDateBtn');L.querySelector('span').textContent=QDATE.split('-').reverse().join('.');D.querySelectorAll('[data-qd],.qDateBtn').forEach(x=>x.classList.toggle('on',x==L))};
+ $('qDate').onchange=e=>{if(!e.target.value)return;QD=9;QDATE=e.target.value>todayISO()?todayISO():e.target.value;if($('qCur')&&$('qCur').value!='EUR')fxOnDate($('qCur').value,QDATE).then(()=>qCalc());const L=D.querySelector('.qDateBtn');L.querySelector('span').textContent=QDATE.split('-').reverse().join('.');D.querySelectorAll('[data-qd],.qDateBtn').forEach(x=>x.classList.toggle('on',x==L))};
  if($('qSec'))$('qSec').oninput=e=>{const v=e.target.value.trim();if(v){QSEC=v;D.querySelectorAll('[data-qs]').forEach(x=>x.classList.toggle('on',x.dataset.qs==v))}};
  let taxEdited=false;if($('qTax'))$('qTax').oninput=()=>{taxEdited=true;qCalc()};
  $('qA').oninput=()=>{if(QT=='div'&&!taxEdited){const g=qNum($('qA').value);$('qTax').value=isFinite(g)?nf(Math.round(g*divTax())/100,2):''}qCalc()};
- ['qQ','qPx'].forEach(id=>{if($(id))$(id).oninput=qCalc});if($('qCur'))$('qCur').onchange=qCalc;qCalc();if($('qAll'))$('qAll').onclick=()=>{const h=qHold(QSEC);if(h)$('qQ').value=String(h.q).replace('.',',');qCalc()};
+ ['qQ','qPx'].forEach(id=>{if($(id))$(id).oninput=qCalc});if($('qCur'))$('qCur').onchange=()=>{const c=$('qCur').value;if(c!='EUR'&&QD==9&&QDATE)fxOnDate(c,QDATE).then(()=>qCalc());qCalc()};qCalc();if($('qAll'))$('qAll').onclick=()=>{const h=qHold(QSEC);if(h)$('qQ').value=String(h.q).replace('.',',');qCalc()};
  $('qClose').onclick=()=>D.close();$('qForm').onsubmit=e=>{e.preventDefault();qSave()};
  if(!D.open)D.showModal();setTimeout(()=>$('qA').focus(),60)}
 function qCalc(){const a=qNum($('qA')?.value);if(QT=='div'&&$('qNet')){const x=qNum($('qTax').value);$('qNet').textContent=isFinite(a)?eur(a-(isFinite(x)?x:0),2):'0 €';return}
  const I=$('qInfo');if(!I)return;const q=qNum($('qQ').value),px=qNum($('qPx').value),cur=$('qCur').value,h=qHold(QSEC);const L=[];
  if(isFinite(a)&&q>0){L.push(tr`${eur(a/q,2)} per piece in euros`+(QT=='buy'?' '+t('(fees included)'):''));
-  if(px>0){if(cur=='EUR'){const f=QT=='buy'?a-px*q:px*q-a;if(f>=-0.005)L.push(tr`Fees ${eur(Math.max(0,f),2)}`)}else L.push(tr`Exchange rate about 1 ${cur} = ${nf(a/(px*q),4)} €`)}
+  if(px>0){if(cur=='EUR'){const f=QT=='buy'?a-px*q:px*q-a;if(f>=-0.005)L.push(tr`Fees ${eur(Math.max(0,f),2)}`)}else{L.push(tr`Exchange rate about 1 ${cur} = ${nf(a/(px*q),4)} €`);const e=fxOn()&&fxEur(cur,qDateStr());if(e){const f=QT=='buy'?a-px*q*e:px*q*e-a;L.push(tr`ECB rate ${nf(e,4)} €: price ${eur(px*q*e,2)}, so fees and currency costs about ${eur(f,2)}`)}}}
   if(QT=='buy'&&h&&h.c!=null&&+h.q>0)L.push(tr`New average price ${eur((h.c+a)/(+h.q+q),2)}`);
   if(QT=='sell'){const ap=avgP(h);if(ap!=null){const g=a-ap*Math.min(q,+h.q||q);L.push(tr`Average price ${eur(ap,2)}`);L.push(g>=0?tr`Gain about ${eur(g)}`:tr`Loss about ${eur(-g)}`)}else L.push(t('Gain cannot be estimated: purchase price unknown.'))}}
+ else if(q>0&&px>0&&cur!='EUR'&&fxOn()&&fxEur(cur,qDateStr()))L.push(tr`At the ECB rate this is about ${eur(px*q*fxEur(cur,qDateStr()),2)} before fees`);
  else if(QT=='buy'&&h&&avgP(h)!=null)L.push(tr`Average price now ${eur(avgP(h),2)}`);
  I.innerHTML=L.map(x=>`<span>${esc(x)}</span>`).join('')}
 function qSave(){const a=qNum($('qA').value);if(!(a>0)){$('qA').focus();return}const d=qDateStr(),id='Q'+Date.now(),D=$('qDlg');
@@ -2179,11 +2239,15 @@ function renderSettings(){const B=$('setBody');if(!B)return;try{UI}catch{return}
  h+=grp('inst','Install as an app',`<div class="sRow col">${installBlock()}</div>`);
  h+=grp('lock','App lock',UI.pin?row('PIN code',`<button type="button" id="pinOff">${t('Remove PIN')}</button>`,'A PIN is set. The app asks for it when opened and after a minute in the background.'):
   row('PIN code',`<div class="pinRow"><input id="pinNew" type="password" inputmode="numeric" maxlength="8" placeholder="1234" aria-label="PIN"><button type="button" id="pinSet">${t('Set PIN')}</button></div>`,'Ask for a PIN when the app opens. 4 to 8 digits.'));
- h+=grp('priv','Privacy',`<ul class="privList">${[['Saved only on this phone.','Everything you import or type stays in this app on this device.'],['Nothing is sent anywhere.','No account, no server of its own, no ads, no tracking.'],['Files are read on your phone.','Bank statements, tax files and payslips are not uploaded.'],['You decide about backups.','A backup is a file you save yourself. You can protect it with a password.'],['Works offline.','The app does not need an internet connection.']].concat(SAMPLE?[['One exception, only if you ask:','the optional Claude review on the Overview page. It shows exactly what would be sent and sends nothing until you confirm.']]:[]).map(([a,b])=>`<li><span class="ok" aria-hidden="true">✓</span><div><b>${t(a)}</b> ${t(b)}</div></li>`).join('')}</ul>`,'privacy-more');
+ h+=grp('priv','Privacy',`<ul class="privList">${[['Saved only on this phone.','Everything you import or type stays in this app on this device.'],['Nothing is sent anywhere.','No account, no server of its own, no ads, no tracking.'],['Files are read on your phone.','Bank statements, tax files and payslips are not uploaded.'],['You decide about backups.','A backup is a file you save yourself. You can protect it with a password.'],['Works offline.','The app does not need an internet connection.']].concat(pxOn()?[['Share prices are on.','The ticker symbols of your holdings are sent to the price service you chose. Quantities and values are not sent.']]:[]).concat(fxOn()?[['Exchange rates are on.','The app downloads the daily rates of the European Central Bank. No information about you is sent.']]:[]).concat(SAMPLE?[['One exception, only if you ask:','the optional Claude review on the Overview page. It shows exactly what would be sent and sends nothing until you confirm.']]:[]).map(([a,b])=>`<li><span class="ok" aria-hidden="true">✓</span><div><b>${t(a)}</b> ${t(b)}</div></li>`).join('')}</ul>`,'privacy-more');
  if(DBX)h+=grp('net','Optional online features',row('Weekly dividend check',`<label class="sw"><input type="checkbox" id="divSync" ${S.set.divSync?'checked':''}><span></span></label>`,S.set.divSync?'On. Your holdings are checked once a week.':'Off. Nothing is saved outside this phone.')+`<details class="sMore"><summary>${t('What does this do?')}</summary><p>${t("Off by default. When it is on, the names, amounts and values of your holdings and the dividends you received in the past year are saved to this app's own storage in your Claude account. A weekly Claude task reads them and looks up upcoming dividends online. Nobody else can see the data. When you turn it off, the saved copy is emptied.")}</p></details>`);
+ h+=grp('net','Exchange rates (optional)',fxBlock(),'fxGrp');
+ h+=grp('net','Share prices (optional)',pxBlock(),'pxGrp');
  h+=grp('data','Your data',row('Backup, restore and delete',`<a class="btnLink" href="#data">${t('Open')}</a>`,'At the bottom of the Import page.'));
- B.innerHTML=h;
+ B.innerHTML=h;if($('privBanTxt'))$('privBanTxt').innerHTML=`<b>${t('Your data stays on this phone.')}</b> ${pxOn()?t('Only the ticker symbols are sent, to fetch share prices.'):t('Nothing is sent anywhere.')}`;
  B.querySelectorAll('[data-install]').forEach(b=>b.onclick=doInstall);
+ pxWire(B);
+ if($('fxOn'))$('fxOn').onchange=e=>{S.set.fxOn=e.target.checked;save('set');if(S.set.fxOn)fxRefresh(true);else{FXERR='';renderSettings()}};if($('fxNow'))$('fxNow').onclick=()=>fxRefresh(true);
  B.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{UI.skin=b.dataset.skin;applyUI();renderSettings()});
  B.querySelectorAll('.seg button[data-k]').forEach(b=>b.onclick=()=>{UI[b.dataset.k]=b.dataset.v;applyUI();renderSettings()});
  B.querySelectorAll('[data-fav]').forEach(c=>c.onclick=()=>{const H=new Set(UI.hide||[]);H.has(c.dataset.fav)?H.delete(c.dataset.fav):H.add(c.dataset.fav);UI.hide=[...H];applyUI();renderSettings()});
@@ -2195,6 +2259,72 @@ function renderSettings(){const B=$('setBody');if(!B)return;try{UI}catch{return}
  if($('divSync'))$('divSync').onchange=async e=>{S.set.divSync=e.target.checked;save('set');if(S.set.divSync){lastPush='';startSync()}else await stopSync();renderSettings();refresh()};
  fillPer()}
 function uiDlg(){location.hash='settings'}
+
+/* ---------- optional exchange rates (ECB via Frankfurter) ---------- */
+const FXAPI='https://api.frankfurter.dev/v1/';
+let FX=LS.get('fx',{date:null,at:0,rates:null,hist:{}});if(!FX.hist)FX.hist={};let FXERR='',FXBUSY=false;
+const fxOn=()=>!!S.set.fxOn;
+async function fxGet(path){const c=new AbortController();const tm=setTimeout(()=>c.abort(),9000);try{const r=await fetch(FXAPI+path,{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j||typeof j.rates!='object')throw new Error('bad data');return j}finally{clearTimeout(tm)}}
+const fxClean=o=>{const out={};for(const[k,v]of Object.entries(o||{}))if(/^[A-Z]{3}$/.test(k)&&+v>0)out[k]=+v;return out};
+async function fxRefresh(force){if(!fxOn()||FXBUSY)return;if(!force&&FX.rates&&Date.now()-FX.at<6*3600e3)return;FXBUSY=true;FXERR='';try{renderSettings()}catch{}
+ try{const j=await fxGet('latest?base=EUR');FX.rates=fxClean(j.rates);FX.date=/^\d{4}-\d\d-\d\d$/.test(j.date)?j.date:todayISO();FX.at=Date.now();LS.set('fx',FX);fxApply()}
+ catch(e){FXERR=t('Could not fetch the exchange rates. Check the internet connection and try again.')}FXBUSY=false;try{renderSettings()}catch{}}
+/* euro value of one unit of a currency (null if unknown) */
+function fxEur(cur,date){if(!cur||cur=='EUR')return 1;const h=date&&FX.hist[date];const r=(h&&h[cur])||(FX.rates&&FX.rates[cur]);return r?1/r:null}
+async function fxOnDate(cur,date){if(cur=='EUR')return 1;if(!fxOn())return null;const k=date;if(FX.hist[k]&&FX.hist[k][cur])return 1/FX.hist[k][cur];
+ try{const j=await fxGet(`${date}?base=EUR`);FX.hist[k]=fxClean(j.rates);const keys=Object.keys(FX.hist);if(keys.length>60)delete FX.hist[keys[0]];LS.set('fx',FX);return FX.hist[k][cur]?1/FX.hist[k][cur]:null}catch{return null}}
+/* update the euro value of foreign holdings that have a known last price */
+function fxApply(){if(!fxOn()||!FX.rates)return;let ch=0;for(const h of S.hold){if(!h.cur||h.cur=='EUR'||!(h.px>0)||!(+h.q>0))continue;const e=fxEur(h.cur);if(!e)continue;const v=Math.round(h.px*h.q*e*100)/100;if(Math.abs(v-(+h.v||0))>=0.01){h.v=v;h.fxd=FX.date;ch++}}if(ch){save('hold');refresh()}}
+function fxBlock(){const on=fxOn();const curs=[...new Set(S.hold.map(h=>h.cur).filter(c=>c&&c!='EUR'))];const show=(curs.length?curs:['USD','SEK','NOK','GBP']).filter(c=>FX.rates&&FX.rates[c]);
+ return`<div class="sRow"><div class="sLab">${t('Fetch exchange rates')}<small>${on?(FXBUSY?t('Fetching…'):FX.date?tr`Rates of ${FX.date.split('-').reverse().join('.')} from the European Central Bank.`:''):t('Off. The app does not connect anywhere.')}</small></div><label class="sw"><input type="checkbox" id="fxOn" ${on?'checked':''}><span></span></label></div>
+ ${on&&FXERR?`<p class="neg" style="margin:0;padding:0 18px 12px">${esc(FXERR)}</p>`:''}
+ ${on&&show.length?`<div class="sRow col"><div class="fxList">${show.map(c=>`<span><b>1 ${c}</b> = ${nf(1/FX.rates[c],4)} €</span>`).join('')}</div><button type="button" id="fxNow" class="linkBtn" ${FXBUSY?'disabled':''}>${t('Update now')}</button></div>`:''}
+ <details class="sMore"><summary>${t('What does this do?')}</summary><p>${t('When it is on, the app fetches the euro reference rates of the European Central Bank once a day from the free Frankfurter service (frankfurter.dev). The request contains no information about you or your money: the same list of rates is downloaded for everyone. Like any web request, the service sees your internet address.')}</p><p>${t('The rates are used to update the euro value of foreign holdings, to show the euro price when you add a foreign purchase or sale, and to convert a foreign average price at the exchange rate of the purchase day.')}</p><p class="mut">${t('Exchange rates: Frankfurter (frankfurter.dev), source European Central Bank. Reference rates are not the rates your bank or broker uses.')}</p></details>`}
+
+/* ---------- optional stock prices with the user's own API key ---------- */
+const PXP={eodhd:{n:'EODHD',url:'https://eodhd.com/api/',hint:'All exchanges, also Helsinki. Free key: 20 price fetches a day.',site:'eodhd.com'},twelve:{n:'Twelve Data',url:'https://api.twelvedata.com/',hint:'US stocks only on the free plan. Free key: 800 price fetches a day.',site:'twelvedata.com'}};
+const SUFCUR={US:'USD',HE:'EUR',ST:'SEK',OL:'NOK',CO:'DKK',XETRA:'EUR',DE:'EUR',F:'EUR',PA:'EUR',AS:'EUR',BR:'EUR',MI:'EUR',MC:'EUR',LS:'EUR',VI:'EUR',IR:'EUR',SW:'CHF',TO:'CAD',V:'CAD',LSE:'GBP',L:'GBP',IC:'ISK'};
+const TGUESS=[[/^nokia\b/i,'NOKIA.HE'],[/nordea/i,'NDA-FI.HE'],[/^kone\b/i,'KNEBV.HE'],[/neste/i,'NESTE.HE'],[/fortum/i,'FORTUM.HE'],[/elisa/i,'ELISA.HE'],[/sampo/i,'SAMPO.HE'],[/^upm/i,'UPM.HE'],[/stora enso/i,'STERV.HE'],[/wärtsilä|wartsila/i,'WRT1V.HE'],[/kesko/i,'KESKOB.HE'],[/metso/i,'METSO.HE'],[/orion/i,'ORNBV.HE'],[/telia/i,'TELIA1.HE'],[/valmet/i,'VALMT.HE'],[/kemira/i,'KEMIRA.HE'],[/huhtam/i,'HUH1V.HE'],[/konecranes/i,'KCR.HE'],[/kojamo/i,'KOJAMO.HE'],[/nokian/i,'TYRES.HE'],[/mandatum/i,'MANTA.HE'],[/qt group/i,'QTCOM.HE'],[/tietoevry|tieto/i,'TIETO.HE'],[/outokumpu/i,'OUT1V.HE'],[/apple/i,'AAPL'],[/microsoft/i,'MSFT'],[/coca-cola|coca cola/i,'KO'],[/nvidia/i,'NVDA'],[/alphabet|google/i,'GOOGL'],[/amazon/i,'AMZN'],[/meta platforms/i,'META'],[/tesla/i,'TSLA'],[/realty income/i,'O'],[/johnson & johnson/i,'JNJ']];
+const tGuess=n=>{const g=TGUESS.find(([re])=>re.test(n||''));return g?g[1]:''};
+const symNorm=s=>String(s||'').trim().toUpperCase().replace(/\s+/g,'');
+const symCur=s=>{const m=symNorm(s).match(/\.([A-Z]+)$/);return m?(SUFCUR[m[1]]||null):'USD'};
+let PXKEY=LS.get('pxkey','');let PXERR='',PXBUSY=false,PXMSG='';
+const pxOn=()=>!!S.set.pxOn;const pxProv=()=>S.set.pxProv||'eodhd';
+function pxSyms(){return S.hold.filter(h=>h.sym&&+h.q>0).map(h=>symNorm(h.sym))}
+async function pxJson(u){const c=new AbortController();const tm=setTimeout(()=>c.abort(),12000);try{const r=await fetch(u,{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});const txt=await r.text();let j=null;try{j=JSON.parse(txt)}catch{}if(!r.ok){const msg=j&&(j.message||j.error)||txt.slice(0,120);throw new Error((r.status==401||r.status==403)?t('The API key was not accepted.'):r.status==402||r.status==429?t('The daily limit of your free key is used up. Try again tomorrow.'):`HTTP ${r.status} ${msg}`)}return j}finally{clearTimeout(tm)}}
+async function pxFetch(){const syms=[...new Set(pxSyms())];const out={};if(!syms.length)return out;const P=pxProv();
+ if(P=='eodhd'){const conv=s=>s.includes('.')?s:s+'.US';for(let i=0;i<syms.length;i+=15){const part=syms.slice(i,i+15).map(conv);const u=`${PXP.eodhd.url}real-time/${encodeURIComponent(part[0])}?fmt=json&api_token=${encodeURIComponent(PXKEY)}${part.length>1?'&s='+part.slice(1).map(encodeURIComponent).join(','):''}`;
+   const j=await pxJson(u);const arr=Array.isArray(j)?j:[j];for(const q of arr){if(!q||!q.code)continue;const c=+q.close,pc=+q.previousClose;const orig=syms.find(s=>conv(s)==String(q.code).toUpperCase())||q.code;if(c>0)out[orig]={px:c,pc:pc>0?pc:null,ts:+q.timestamp||0}}}}
+ else{const us=syms.filter(s=>!s.includes('.')||s.endsWith('.US')).map(s=>s.replace(/\.US$/,''));if(!us.length)throw new Error(t('Twelve Data covers only US stocks on the free plan. Use EODHD for Helsinki and other exchanges.'));
+  for(let i=0;i<us.length;i+=8){const part=us.slice(i,i+8);const j=await pxJson(`${PXP.twelve.url}quote?symbol=${part.map(encodeURIComponent).join(',')}&apikey=${encodeURIComponent(PXKEY)}`);
+   if(j&&j.status=='error')throw new Error(j.message||'error');const map=part.length==1?{[part[0]]:j}:j;for(const s of part){const q=map&&map[s];if(!q||q.status=='error')continue;const c=+q.close,pc=+q.previous_close;const orig=syms.find(x=>x==s||x==s+'.US')||s;if(c>0)out[orig]={px:c,pc:pc>0?pc:null,ts:+q.timestamp||0,cur:q.currency}}}}
+ return out}
+async function pxRefresh(force){if(!pxOn()||PXBUSY||!PXKEY)return;const last=+S.set.pxAt||0;if(!force&&Date.now()-last<12*3600e3)return;if(!pxSyms().length){PXMSG=t('Add ticker symbols to your holdings first.');try{renderSettings()}catch{}return}
+ PXBUSY=true;PXERR='';PXMSG='';try{renderSettings()}catch{}
+ try{if(S.hold.some(h=>h.sym&&symCur(h.sym)&&symCur(h.sym)!='EUR')&&fxOn())await fxRefresh();const Q=await pxFetch();let n=0,miss=[],nofx=[];
+  for(const h of S.hold){if(!h.sym||!(+h.q>0))continue;const s=symNorm(h.sym);const q=Q[s];if(!q){miss.push(s);continue}const cur=(q.cur&&/^[A-Z]{3}$/.test(q.cur)?q.cur:null)||symCur(s)||h.cur||'EUR';const e=fxEur(cur);if(!e){nofx.push(s);continue}
+   h.px=q.px;h.cur=cur;h.pc=q.pc;h.pxd=q.ts?new Date(q.ts*1000).toISOString():new Date().toISOString();h.v=Math.round(q.px*h.q*e*100)/100;delete h.fxd;n++}
+  S.set.pxAt=Date.now();save('set');save('hold');PXMSG=tr`${n} prices updated.`+(miss.length?' '+tr`No price for: ${miss.join(', ')}. Check the symbol.`:'')+(nofx.length?' '+tr`Turn on exchange rates to convert: ${nofx.join(', ')}.`:'');refresh()}
+ catch(e){PXERR=(e&&e.name=='AbortError')?t('The price service did not answer.'):(/Failed to fetch|NetworkError|Load failed/i.test(String(e&&e.message))?t('Could not reach the price service. Check the internet connection. A preview inside Claude may block the connection; the version on GitHub Pages can fetch prices.'):String(e&&e.message||e))}
+ PXBUSY=false;try{renderSettings()}catch{}}
+function pxChange(){let d=0,ok=0;for(const h of S.hold){if(h.px>0&&h.pc>0&&+h.q>0){const e=fxEur(h.cur||'EUR');if(e){d+=(h.px-h.pc)*h.q*e;ok++}}}return ok?d:null}
+function pxBlock(){const on=pxOn(),P=pxProv();const H=S.hold.filter(h=>+h.q>0);
+ let o=`<div class="sRow"><div class="sLab">${t('Fetch share prices')}<small>${on?(PXBUSY?t('Fetching…'):S.set.pxAt?tr`Last fetched ${new Date(+S.set.pxAt).toLocaleString(loc(),{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}.`:t('Not fetched yet.')):t('Off. The app does not connect anywhere.')}</small></div><label class="sw"><input type="checkbox" id="pxOn" ${on?'checked':''}><span></span></label></div>`;
+ if(on){o+=`<div class="sRow col"><div class="sLab">${t('Price service')}</div><div class="seg">${Object.entries(PXP).map(([k,p])=>`<button type="button" data-pxp="${k}" class="${P==k?'on':''}">${p.n}</button>`).join('')}</div><p class="mut" style="margin:8px 0 0;font-size:14px">${t(PXP[P].hint)}</p></div>
+  <div class="sRow col"><div class="sLab">${t('Your API key')}<small>${tr`Register for free at ${PXP[P].site}, copy your API key and paste it here. The key is saved only on this device and is not included in backups.`}</small></div><div class="pinRow"><input id="pxKey" type="password" autocomplete="off" spellcheck="false" placeholder="${PXKEY?'••••••••':t('Paste the key')}" style="flex:1;min-width:0"><button type="button" id="pxKeySave">${t('Save changes')}</button></div>${PXKEY?`<button type="button" id="pxKeyDel" class="linkBtn">${t('Remove the key')}</button>`:''}</div>
+  <div class="sRow col"><div class="sLab">${t('Ticker symbols')}<small>${t('For example NOKIA.HE for Helsinki, AAPL for the US, VOLV-B.ST for Stockholm. Suggestions are filled in for well-known shares; check them.')}</small></div>
+  ${H.length?`<div class="symList">${H.map((h,i)=>{const sg=h.sym||tGuess(h.n);return`<label><span>${esc(trunc(h.n,30))}${h.px>0?`<small>${nf(h.px,2)} ${esc(h.cur||'')}</small>`:''}</span><input data-sym="${S.hold.indexOf(h)}" value="${esc(h.sym||'')}" placeholder="${esc(sg||t('symbol'))}" ${!h.sym&&sg?`data-guess="${esc(sg)}"`:''} autocapitalize="characters" spellcheck="false"></label>`}).join('')}</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">${H.some(h=>!h.sym&&tGuess(h.n))?`<button type="button" id="symGuess">${t('Use the suggestions')}</button>`:''}<button type="button" id="symSave">${t('Save symbols')}</button></div>`:`<p class="mut" style="margin:0">${t('No holdings yet.')}</p>`}</div>
+  <div class="sRow"><button type="button" class="pri" id="pxNow" ${PXBUSY||!PXKEY?'disabled':''}>${t('Update prices now')}</button></div>
+  ${PXERR?`<p class="neg" style="margin:0;padding:0 18px 12px">${esc(PXERR)}</p>`:''}${PXMSG?`<p style="margin:0;padding:0 18px 12px">${esc(PXMSG)}</p>`:''}`}
+ o+=`<details class="sMore"><summary>${t('What is sent?')}</summary><p>${t('When this is on, the app sends the ticker symbols of your holdings and your API key to the price service you chose, once a day or when you press Update. Quantities, values, purchase prices and everything else stay on this device. The service can see which shares you follow and your internet address.')}</p><p>${t('Prices can be delayed by about 15 minutes or be the previous closing price. Foreign prices are converted to euros with the ECB rates, so turn on exchange rates as well.')}</p><p class="mut">${t('Share prices: EODHD or Twelve Data, with your own key. Their free plans are for personal use.')}</p></details>`;
+ return o}
+function pxWire(B){if(!$('pxOn'))return;$('pxOn').onchange=e=>{S.set.pxOn=e.target.checked;save('set');PXERR='';PXMSG='';renderSettings()};
+ B.querySelectorAll('[data-pxp]').forEach(b=>b.onclick=()=>{S.set.pxProv=b.dataset.pxp;save('set');PXERR='';renderSettings()});
+ if($('pxKeySave'))$('pxKeySave').onclick=()=>{const k=$('pxKey').value.trim();if(!k){$('pxKey').focus();return}PXKEY=k.slice(0,200);LS.set('pxkey',PXKEY);PXMSG=t('Key saved.');PXERR='';renderSettings()};
+ if($('pxKeyDel'))$('pxKeyDel').onclick=()=>{PXKEY='';LS.set('pxkey','');PXMSG='';renderSettings()};
+ if($('symGuess'))$('symGuess').onclick=()=>{B.querySelectorAll('[data-guess]').forEach(i=>{if(!i.value)i.value=i.dataset.guess})};
+ if($('symSave'))$('symSave').onclick=()=>{B.querySelectorAll('[data-sym]').forEach(i=>{const h=S.hold[+i.dataset.sym];if(!h)return;const v=symNorm(i.value).slice(0,24);if(v)h.sym=v;else delete h.sym});save('hold');PXMSG=t('Symbols saved.');renderSettings()};
+ if($('pxNow'))$('pxNow').onclick=()=>{const unsaved=[...B.querySelectorAll('[data-sym]')].some(i=>symNorm(i.value)!=symNorm((S.hold[+i.dataset.sym]||{}).sym||''));if(unsaved&&$('symSave'))$('symSave').click();pxRefresh(true)}}
 
 /* ---------- install (PWA) ---------- */
 let DEFER=null;const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;const canInstall=()=>!!document.querySelector('link[rel=manifest]');
@@ -2245,7 +2375,7 @@ function applyNav(){const H=UI.hide||[];let grp=null,any=false;const fin=()=>{if
 function applyUI(){document.title=lang()=='fi'?'Desire Less – Kuluta vähemmän':'Desire Less – Spend less';applyNav();const d=document.documentElement;d.dataset.skin=UI.skin||'minimal';if(UI.mode&&UI.mode!='auto')d.dataset.theme=UI.mode;else delete d.dataset.theme;d.dataset.nav=UI.nav||'menu';d.dataset.navpc=UI.navPc||'menu';d.dataset.density=UI.density||'normal';d.dataset.fs=UI.fs||'m';loadFont(d.dataset.skin);try{localStorage.setItem('dl_ui',JSON.stringify(UI))}catch{}
  const m=getComputedStyle(d).colorScheme;document.querySelector('meta[name=theme-color]')?.setAttribute('content',getComputedStyle(document.body).backgroundColor);redrawAll()}
 function redrawAll(){for(const k in charts){if(!$(k)){delete charts[k];continue}try{charts[k]()}catch{}}}
-setTimeout(()=>{try{renderSettings()}catch{}try{welcome()}catch{}},0);$('tbMenu').onclick=()=>{$('nav').classList.add('open');document.body.classList.add('navOpen')};$('navClose').onclick=()=>{$('nav').classList.remove('open');document.body.classList.remove('navOpen')};$('navBack').onclick=()=>$('navClose').click();addEventListener('keydown',e=>{if(e.key=='Escape'&&$('nav').classList.contains('open'))$('navClose').click()});
+setTimeout(()=>{try{renderSettings()}catch{}try{welcome()}catch{}try{fxRefresh()}catch{}try{pxRefresh()}catch{}},0);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'){try{fxRefresh()}catch{}try{pxRefresh()}catch{}}});$('tbMenu').onclick=()=>{$('nav').classList.add('open');document.body.classList.add('navOpen')};$('navClose').onclick=()=>{$('nav').classList.remove('open');document.body.classList.remove('navOpen')};$('navBack').onclick=()=>$('navClose').click();addEventListener('keydown',e=>{if(e.key=='Escape'&&$('nav').classList.contains('open'))$('navClose').click()});
 $('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classList.remove('open');document.body.classList.remove('navOpen')}});
 addEventListener('hashchange',()=>{const a=document.querySelector('nav a.on');if(a)$('tbTitle').textContent=a.textContent;if(UI.nav=='bottom')a&&a.scrollIntoView({inline:'center',block:'nearest'})});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);

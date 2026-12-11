@@ -2,7 +2,7 @@
 
 Oman talouden sovellus, joka toimii suoraan selaimessa ja asentuu puhelimen kotinäytölle kuin tavallinen sovellus.
 
-**Tietosi pysyvät omassa puhelimessasi.** Sovelluksessa ei ole käyttäjätiliä, palvelinta, mainoksia eikä seurantaa. Tuodut tiedostot luetaan laitteella, eikä mitään lähetetä minnekään. Kaikki tarvittava (fontit, PDF-lukija) on mukana tässä kansiossa, joten sovellus toimii myös ilman nettiä.
+**Tietosi pysyvät omassa puhelimessasi.** Sovelluksessa ei ole käyttäjätiliä, palvelinta, mainoksia eikä seurantaa. Tuodut tiedostot luetaan laitteella, eikä mitään lähetetä minnekään. Kaikki tarvittava (fontit, PDF-lukija) on mukana tässä kansiossa, joten sovellus toimii myös ilman nettiä. Poikkeuksia ovat valinnaiset valuuttakurssien ja osakekurssien haut, jotka ovat oletuksena pois päältä.
 
 ## Mitä sovellus tekee
 
@@ -61,7 +61,8 @@ Korvaa tiedostot uusilla versioilla ja tee commit. Sovellus hakee uuden version,
 ## Huomioita
 
 - Claude-arvio ja viikoittainen osinkotarkistus toimivat vain Claude-sovelluksessa. Tässä versiossa ne on piilotettu, eikä sovellus ota yhteyttä mihinkään palveluun.
-- Kursseja ei haeta netistä. Omistusten arvo päivittyy, kun tuot uuden omistustiedoston, syötät kurssin oston tai myynnin yhteydessä tai muokkaat arvoa itse.
+- **Valuuttakurssit (valinnainen):** Asetuksista voi kytkeä päälle Euroopan keskuspankin päivittäisten kurssien haun Frankfurter-palvelusta (frankfurter.dev). Pyynnössä ei lähetetä mitään käyttäjän tietoja. Kursseilla päivitetään ulkomaisten omistusten euroarvo ja muunnetaan keskihinta ostopäivän kurssilla.
+- **Osakekurssit (valinnainen):** Asetuksista voi kytkeä päälle kurssihaun omalla ilmaisella API-avaimella: EODHD (kaikki pörssit, myös Helsinki, 20 hakua päivässä) tai Twelve Data (ilmaisella avaimella vain USA:n osakkeet). Palvelulle lähetetään vain osaketunnukset ja avain; määrät ja arvot pysyvät laitteella. Avainta ei tallenneta varmuuskopioon. Omistusten arvo päivittyy, kun tuot uuden omistustiedoston, syötät kurssin oston tai myynnin yhteydessä tai muokkaat arvoa itse.
 - Verolaskelmat ovat arvioita, eivätkä ne ole sijoitus-, vero- tai oikeudellista neuvontaa.
 
 ## Lisenssi
