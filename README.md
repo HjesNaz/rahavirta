@@ -16,6 +16,9 @@ Oman talouden sovellus, joka toimii suoraan selaimessa ja asentuu puhelimen koti
 - Näyttää tulevat laskut ennen palkkapäivää ja huomaa uudet tilaukset ja hinnankorotukset
 - Kuukausikooste, nettovarallisuuden kehitys sekä asunto, auto ja muut velat
 - Harkintalista: ostos odottaa ennen päätöstä
+- Androidissa tiliotteen voi jakaa suoraan asennettuun sovellukseen (Jaa → Desire Less). Tiedosto ei lähde puhelimesta.
+- Tilien saldo päivittyy tuotujen tiliotteiden mukana
+- Vuosikooste ja yrittäjän sivu (tulos, kulut ja paljonko siirtää veroihin)
 
 ## Julkaisu GitHub Pagesiin
 
